@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Tanisha 💖</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+#message {
+    position: absolute;
+    left: 30px;
+    top: 35%;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+canvas {
+    display: block;
+    margin: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div id="message">
+    Hey Tanisha 💕<br>
+    Happy Birthday 🎂✨<br>
+    May God bless you always 🌸<br>
+    May your smile never fade 💖<br>
+    This little surprise is only for you 💝
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+// Heart shape function
+function heart(x, y, size, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x-size, y-size, x-2*size, y+size, x, y+2*size);
+    ctx.bezierCurveTo(x+2*size, y+size, x+size, y-size, x, y);
+    ctx.fill();
+}
+
+// Random soft colors
+function randomColor() {
+    const colors = ["#ff4d6d", "#ff85a1", "#ffc8dd", "#ffd166"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+// Draw heart tree
+const cx = canvas.width * 0.65;
+const cy = canvas.height * 0.4;
+
+// trunk
+ctx.fillStyle = "#ffb3c6";
+ctx.fillRect(cx - 10, cy + 80, 20, 150);
+
+// heart leaves
+for (let i = 0; i < 600; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const radius = Math.random() * 130;
+    heart(
+        cx + radius * Math.cos(angle),
+        cy + radius * Math.sin(angle),
+        6,
+        randomColor()
+    );
+}
+</script>
+
+</body>
+</html>
